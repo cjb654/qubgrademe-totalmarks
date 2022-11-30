@@ -12,7 +12,7 @@ test:
 build:
   image: docker
   services:
-    - docker:dind
+    - docker
   script:
     - docker login -u 40256491 -p Abairbifaigh123 registry.hal.davecutting.uk
     - docker build -t registry.hal.davecutting.uk/40256491/qubgrademe-totalmarks .
