@@ -1,6 +1,7 @@
 image: ubuntu:18.04
 stages:
     - test
+    - build
   
 test:
   stage: test
@@ -10,6 +11,8 @@ test:
     - cd src
     - python3 -m unittest  test
 build:
+  stage: docker
+  needs: ["test"]
   image: docker
   services:
     - docker
