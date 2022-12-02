@@ -12,7 +12,6 @@ test:
     - python3 -m unittest  test
 build:
   stage: docker
-  needs: ["test"]
   image: docker
   services:
     - docker
