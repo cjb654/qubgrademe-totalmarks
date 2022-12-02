@@ -11,7 +11,7 @@ test:
     - cd src
     - python3 -m unittest  test
 build:
-  stage: docker
+  stage: build
   image: docker
   services:
     - docker
