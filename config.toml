@@ -1,4 +1,4 @@
-[[runners]]
-    [runners.docker]
-        privileged = true
-        volumes = ["/cache", "/var/run/docker.sock:/var/run/docker.sock"]
+[runners.docker]
+    privileged = true
+    cache_dir = ""
+    volumes = ["/data", "/home/project/cache"]
