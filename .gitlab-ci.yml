@@ -1,21 +1,8 @@
 image: ubuntu:18.04
-stages:
-    - test
-    - build
   
 test:
-  stage: test
   script:
     - apt-get update -qy
     - apt-get install -y python3 python3-pip
     - cd src
     - python3 -m unittest  test
-build:
-  stage: build
-  image: docker
-  services:
-    - docker:dind
-  script:
-    - docker login -u 40256491 -p Abairbifaigh123 registry.hal.davecutting.uk
-    - docker build -t registry.hal.davecutting.uk/40256491/qubgrademe-totalmarks .
-    - docker push registry.hal.davecutting.uk/40256491/qubgrademe-totalmarks
