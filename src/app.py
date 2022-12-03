@@ -33,14 +33,12 @@ def get_total_marks():
     except ValueError:
         r = "You must provide valid integers for the marks"
         response = Response(response=r, status=400)
+        response.headers["Access-Control-Allow-Origin"]="*"
         return response
     except TypeError:
         r = "You must provide all values"
         response = Response(response=r, status=400)
-        return response
-    except ConnectionRefusedError:
-        r = "You must provide all values"
-        response = Response(response=r, status=400)
+        response.headers["Access-Control-Allow-Origin"]="*"
         return response
 
     total_marks = totalmarks.get_total_marks(module_marks)
