@@ -45,7 +45,7 @@ def get_total_marks():
     
     output["marks"] = [mark_1, mark_2, mark_3, mark_4, mark_5]
     output["modules"] = [module_1, module_2, module_3, module_4, module_5]
-    output["total_marks"] = "total_marks: " + str(total_marks) 
+    output["total_marks"] = str(total_marks) 
     
     reply = json.dumps(output)
 
