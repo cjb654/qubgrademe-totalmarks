@@ -30,26 +30,23 @@ def get_total_marks():
         module_marks = {module_1: int(mark_1), module_2: int(mark_2),
         module_3: int(mark_3), module_4: int(mark_4),
         module_5: int(mark_5)}
+        total_marks = totalmarks.get_total_marks(module_marks)
+        output["total_marks"] = str(total_marks) 
+        status = 200
     except ValueError:
-        r = "You must provide valid integers for the marks"
-        response = Response(response=r, status=400)
-        response.headers["Access-Control-Allow-Origin"]="*"
-        return response
+        output["error"] = "You must provide valid integers for the marks"
+        status = 400
     except TypeError:
-        r = "You must provide all values"
-        response = Response(response=r, status=400)
-        response.headers["Access-Control-Allow-Origin"]="*"
-        return response
+        output["error"] = "You must provide all values"
+        status = 400
 
-    total_marks = totalmarks.get_total_marks(module_marks)
     
     output["marks"] = [mark_1, mark_2, mark_3, mark_4, mark_5]
     output["modules"] = [module_1, module_2, module_3, module_4, module_5]
-    output["total_marks"] = str(total_marks) 
     
     reply = json.dumps(output)
 
-    response = Response(response=reply, status=200, mimetype='application/json')
+    response = Response(response=reply, status=status, mimetype='application/json')
     response.headers["Content-Type"]="applciation/json"
     response.headers["Access-Control-Allow-Origin"]="*"
 
