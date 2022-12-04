@@ -1,7 +1,7 @@
 import unittest
 import totalmarks
 
-class TestMaxMin(unittest.TestCase):
+class TestTotalMarks(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
